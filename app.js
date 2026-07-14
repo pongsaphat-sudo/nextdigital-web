@@ -1,27 +1,33 @@
 // Passenger/Plesk Node.js entry point.
 //
-// Plesk's Node.js support (Phusion Passenger) needs a single JS file to
-// require and run — it can't invoke an npm script directly. This just spawns
-// the real "next start" (same command `npm start` runs locally) on the port
-// Passenger assigns, so it stays in lockstep with the actual Next.js CLI
-// instead of duplicating its logic via the programmatic API.
+// Phusion Passenger detects that a Node app is ready by patching the
+// built-in http module and watching for a `.listen()` call inside *this*
+// process. An earlier version of this file spawned `next start` as a child
+// process — Passenger never saw that child's listen() call, so it just
+// timed out and served its generic error page. Using Next.js's programmatic
+// server API keeps everything in-process so Passenger's detection works.
 //
 // Requires `npm run build` to have already produced a `.next/` folder.
 
-const { spawn } = require("child_process");
-const path = require("path");
+const { createServer } = require("http");
+const next = require("next");
 
 const port = process.env.PORT || 3000;
-const nextBin = path.join(__dirname, "node_modules", ".bin", "next");
+const dev = process.env.NODE_ENV !== "production";
 
-const child = spawn(process.execPath, [nextBin, "start", "-p", String(port)], {
-  cwd: __dirname,
-  stdio: "inherit",
-  env: process.env,
-});
+const app = next({ dev, dir: __dirname });
+const handle = app.getRequestHandler();
 
-child.on("exit", (code) => process.exit(code ?? 0));
-
-for (const signal of ["SIGINT", "SIGTERM"]) {
-  process.on(signal, () => child.kill(signal));
-}
+app
+  .prepare()
+  .then(() => {
+    createServer((req, res) => {
+      handle(req, res);
+    }).listen(port, () => {
+      console.log(`NextDigital ready on port ${port}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Failed to start Next.js:", err);
+    process.exit(1);
+  });
