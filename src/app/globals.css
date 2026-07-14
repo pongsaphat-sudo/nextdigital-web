@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand palette — Corporate Tech (blue-black, matches the 3D home experience) */
+  --color-white: #ffffff;
+  --color-soft-gray: #f4f6fa;
+  --color-light-gray: #e9ecf2;
+  --color-section: #f8f9fc;
+  --color-dark-gray: #232838;
+  --color-ink: #0b1220;
+  --color-muted: #5b6478;
+  --color-border: #e2e5ec;
+
+  --color-brand: #4064ff;
+  --color-brand-deep: #2f4fd1;
+  --color-accent-2: #0a9b8f;
+  --color-line: #06c755;
+
+  /* Typography — next/font vars with multilingual fallbacks (design.md §6) */
+  --font-sans: var(--font-inter), var(--font-prompt), "Noto Sans Thai",
+    "Noto Sans SC", "PingFang SC", "Microsoft YaHei", ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Radius scale (design.md §7) */
+  --radius-sm: 8px;
+  --radius-card: 16px;
+  --radius-lg: 24px;
+
+  /* Container */
+  --spacing-content: 1280px;
+
+  /* Shadow */
+  --shadow-soft: 0 12px 40px rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Reusable page container */
+.container-page {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .container-page {
+    padding-inline: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .container-page {
+    padding-inline: 48px;
+  }
+}
+
+/* Subtle entrance animation (design.md §16) */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.6s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+/* Home hero globe — Bangkok marker pulse ring (home/GlobeMap.tsx) */
+@keyframes bkk-pulse {
+  from {
+    r: 4.5;
+    opacity: 0.7;
+  }
+  to {
+    r: 15;
+    opacity: 0;
+  }
+}
+
+/* Home hero headline — moving light sweep on the "AI" span (home/HomeExperience.tsx) */
+@keyframes ai-shine {
+  0% {
+    background-position: 220% 0;
+  }
+  100% {
+    background-position: -220% 0;
+  }
+}
+
+/* Accessible focus ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}

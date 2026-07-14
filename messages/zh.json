@@ -1,0 +1,265 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于我们",
+    "services": "服务",
+    "portfolio": "案例",
+    "articles": "文章",
+    "contact": "联系我们"
+  },
+  "common": {
+    "getInTouch": "联系我们",
+    "close": "关闭",
+    "menu": "菜单",
+    "contactViaLine": "添加LINE咨询",
+    "callNow": "立即致电",
+    "email": "邮箱",
+    "readMore": "阅读更多",
+    "ctaTitle": "准备好与我们一起开启数字化转型了吗？",
+    "ctaSubtitle": "免费咨询，无需承诺，我们的团队将为您提供合适的建议"
+  },
+  "network": {
+    "industries": {
+      "retail": "零售",
+      "manufacturing": "制造业",
+      "logistics": "物流",
+      "food_beverage": "餐饮",
+      "services": "服务"
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "数字化转型合作伙伴",
+      "headline": "借助数字化与 <ai>AI</ai>，让您的业务融为一体",
+      "ctaPrimary": "预约免费咨询",
+      "ctaSecondary": "查看我们的案例",
+      "sideText": "NextDigital 为迈向数字时代的泰国中小企业设计、开发并整合网站、应用程序与 AI 系统，使其协同运作、融为一体。",
+      "crumbWorld": "世界",
+      "crumbThailand": "泰国",
+      "crumbBangkok": "曼谷及周边地区",
+      "hintWorld": "拖动以旋转地球 · 点击可放大至泰国",
+      "hintThailand": "点击曼谷图钉以放大至周边地区",
+      "hintBangkok": "点击地图区域以缩小",
+      "bangkokMarker": "曼谷 · 点击放大"
+    },
+    "map": {
+      "country": "泰国",
+      "cities": {
+        "chiangmai": "清迈",
+        "khonkaen": "孔敬",
+        "chonburi": "春武里",
+        "phuket": "普吉",
+        "bangkok": "曼谷"
+      },
+      "districts": {
+        "klongtoei": "龙仔厝",
+        "sathorn": "沙吞",
+        "sukhumvit": "素坤逸",
+        "bangna": "邦纳",
+        "ladprao": "叻抛",
+        "nonthaburi": "暖武里",
+        "samutprakan": "北榄"
+      }
+    },
+    "panels": {
+      "servicesLead": "全方位数字化解决方案，从开发到借助数据与 AI 实现业务增长",
+      "networkTitle": "合作伙伴网络",
+      "networkLead": "服务遍布泰国全境的中小企业，从曼谷到各地区，由深谙泰国中小企业实际需求的团队悉心支持",
+      "portfolioLead": "来自中小企业客户的真实案例",
+      "contactLead": "免费咨询，不收取任何费用，团队随时为您的业务提供量身建议",
+      "viewAll": "查看全部"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "关于我们",
+      "title": "NextDigital",
+      "subtitle": "泰国中小企业的数字化转型合作伙伴"
+    },
+    "intro": "我们坚信，数字化转型不应该是泰国中小企业遥不可及的事。我们将扎实的技术专长与真实的商业理解相结合，帮助客户在网站、应用程序或 AI 系统等各个方面都能自信地做出决策并付诸行动。",
+    "roleTitle": "数字化开发与咨询团队",
+    "roleBody": "我们的服务涵盖数字化战略规划、设计、开发，直至交付后的系统维护，助力您的业务持续成长，而不只是交付项目就此结束。",
+    "trustTitle": "标准与可信度",
+    "trustBody": "每个项目都经过周密的规划、测试与质量把关，确保交付的系统真正好用且安全可靠。",
+    "techTitle": "以技术与数据驱动",
+    "techBody": "从选择合适的技术栈，到运用 AI 与真实数据辅助决策，我们将复杂的流程转化为易用且可衡量成效的系统。",
+    "servicesTitle": "我们的服务",
+    "industriesTitle": "我们服务的行业",
+    "ctaTitle": "一起聊聊您企业的数字化目标",
+    "ctaBody": "无论是从零开始，还是在现有系统基础上优化升级，我们都随时为您提供支持。"
+  },
+  "services": {
+    "hero": {
+      "eyebrow": "服务",
+      "title": "全方位数字化解决方案",
+      "subtitle": "从网站与应用程序开发，到 AI 解决方案与数字营销，一应俱全"
+    },
+    "suitableFor": "适合对象",
+    "items": {
+      "web_app": {
+        "title": "网站与应用程序开发",
+        "desc": "为您的业务量身设计的网站与应用程序，从概念构思到正式上线一站式服务",
+        "suitableFor": "需要专属定制网站或应用程序的企业"
+      },
+      "ai_solutions": {
+        "title": "AI 解决方案与咨询",
+        "desc": "提供 AI／自动化咨询与解决方案开发，帮助企业降低成本、提升运营效率",
+        "suitableFor": "希望将 AI 真正落地应用于日常运营的企业"
+      },
+      "digital_marketing": {
+        "title": "数字营销与数据分析",
+        "desc": "制定数字营销策略并分析业务数据，助力做出精准决策",
+        "suitableFor": "希望借助数据与数字营销实现增长的企业"
+      }
+    },
+    "processTitle": "我们的合作方式",
+    "process": {
+      "step1": { "title": "了解您的目标", "desc": "从您的业务需求、预算与时间安排出发" },
+      "step2": { "title": "设计与规划", "desc": "我们与您的团队共同设计解决方案并制定工作计划" },
+      "step3": { "title": "开发与测试", "desc": "以短周期迭代开发，并持续进行质量测试" },
+      "step4": { "title": "交付与持续维护", "desc": "交付可直接投入使用的系统，并提供后续维护支持" }
+    },
+    "faqTitle": "常见问题",
+    "faq": {
+      "q1": { "q": "项目通常需要多长时间？", "a": "这取决于项目范围。一般来说，网站/应用程序项目大约需要 6 至 12 周，我们会在充分了解您的需求后，提供明确的时间安排。" },
+      "q2": { "q": "交付后是否提供系统维护？", "a": "提供。我们有项目交付后的系统维护与持续支持套餐。" },
+      "q3": { "q": "适合小型企业吗？", "a": "非常适合。我们专门根据中小企业的预算与规模设计解决方案，无需大型企业的规模也能受益。" },
+      "q4": { "q": "开始咨询需要付费吗？", "a": "初步咨询完全免费，欢迎随时联系我们聊聊您的需求。" }
+    }
+  },
+  "portfolio": {
+    "hero": {
+      "eyebrow": "我们的案例",
+      "title": "中小企业客户案例",
+      "subtitle": "为不同类型企业量身打造的解决方案案例"
+    },
+    "example": "案例",
+    "ctaTitle": "想为您的企业打造类似的解决方案？",
+    "ctaBody": "告诉我们您的需求，我们将协助您设计合适的方案。"
+  },
+  "articles": {
+    "hero": {
+      "eyebrow": "文章",
+      "title": "面向中小企业的数字化与 AI 知识",
+      "subtitle": "实用指南与深度解析，助力您的企业迈向数字时代"
+    },
+    "categories": {
+      "all": "全部",
+      "strategy": "数字化战略",
+      "ai": "AI",
+      "web": "网站与应用",
+      "marketing": "数字营销"
+    },
+    "comingSoon": "完整文章即将上线，如有任何问题欢迎随时联系我们，我们将直接为您解答。"
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "联系我们",
+      "title": "让我们聊聊",
+      "subtitle": "通过 LINE、电话、邮箱或下方表单与我们联系，团队将尽快回复。"
+    },
+    "infoTitle": "联系方式",
+    "labels": {
+      "name": "姓名",
+      "email": "邮箱",
+      "office": "办公室",
+      "mobile": "电话",
+      "website": "网站",
+      "address": "办公地址"
+    },
+    "methodsTitle": "快速联系",
+    "formTitle": "发送消息",
+    "mapTitle": "办公室地图"
+  },
+  "form": {
+    "labels": {
+      "serviceInterest": "感兴趣的服务",
+      "otherService": "其他",
+      "fullName": "姓名",
+      "phone": "电话号码",
+      "lineId": "LINE ID",
+      "email": "邮箱",
+      "company": "公司",
+      "projectBudget": "项目预算",
+      "timeline": "期望时间安排",
+      "message": "补充说明",
+      "consent": "我同意就所咨询的事项接受回访，并接受隐私政策。"
+    },
+    "placeholders": {
+      "fullName": "如：王小明",
+      "phone": "如：08x xxx xxxx",
+      "lineId": "您的 LINE ID",
+      "email": "you@example.com",
+      "company": "您的公司名称",
+      "projectBudget": "泰铢",
+      "timeline": "如：2 个月内",
+      "message": "请简单告诉我们，您的业务需要什么帮助……"
+    },
+    "optional": "选填",
+    "required": "必填",
+    "submit": "提交",
+    "submitting": "提交中...",
+    "successTitle": "感谢您！",
+    "successBody": "我们已收到您的信息，团队将尽快与您联系。",
+    "errorTitle": "出现错误",
+    "errorBody": "请重试，或直接通过 LINE 或电话与我们联系。",
+    "errors": {
+      "fullName": "请填写您的姓名",
+      "phone": "请填写正确的电话号码",
+      "email": "请填写正确的邮箱地址",
+      "consent": "请先同意接受回访，方可继续"
+    }
+  },
+  "footer": {
+    "tagline": "以数据、技术与 AI 驱动，服务泰国中小企业的数字化转型合作伙伴",
+    "quickLinks": "快速链接",
+    "contactTitle": "联系我们",
+    "languageTitle": "语言",
+    "disclaimer": "本网站为 NextDigital Co., Ltd. 官方网站。服务内容与价格如有变动，恕不另行通知，请在做出决定前与我们的团队联系确认详情。",
+    "privacy": "隐私政策",
+    "terms": "使用条款",
+    "rights": "版权所有"
+  },
+  "legal": {
+    "privacyTitle": "隐私政策",
+    "privacyUpdated": "最后更新：2026年7月",
+    "privacyBody": "本隐私政策说明 NextDigital Co., Ltd. 如何根据泰国《个人数据保护法》（PDPA）收集和使用您的个人数据。我们仅收集您通过联系表单提供的信息，例如姓名、电话号码、LINE ID、邮箱、公司名称及项目详情，并仅将其用于回复咨询及提供相关服务。我们不会将您的数据出售给第三方。您可随时联系我们，要求查阅、更正或删除您的数据。我们仅在提供服务所必需的期限内保留您的数据。",
+    "termsTitle": "使用条款",
+    "termsUpdated": "最后更新：2026年7月",
+    "termsBody": "使用本网站即表示您同意以下条款。本网站内容仅用于提供有关 NextDigital Co., Ltd. 服务的一般性信息，不构成具有约束力的要约，也不构成对价格或项目周期的保证。服务内容与价格可能发生变化，请在项目开始前与我们的团队确认相关详情。网站上展示的作品案例仅为示例，用以说明我们的工作方式。"
+  },
+  "meta": {
+    "home": {
+      "title": "NextDigital | 泰国中小企业数字化转型合作伙伴",
+      "description": "NextDigital 为准备迈向数字时代的泰国中小企业提供网站与应用程序开发、AI 解决方案及数字营销服务。"
+    },
+    "about": {
+      "title": "关于 NextDigital | 数字化开发与咨询团队",
+      "description": "了解 NextDigital——以技术与数据驱动、服务泰国全境中小企业的数字化开发与咨询团队。"
+    },
+    "services": {
+      "title": "服务 | 网站与应用程序开发、AI 解决方案、数字营销",
+      "description": "面向泰国中小企业的全方位数字化服务：网站与应用程序开发、AI 解决方案及数字营销。"
+    },
+    "portfolio": {
+      "title": "案例作品 | 中小企业客户案例",
+      "description": "NextDigital 为零售、制造与物流企业设计的数字化与 AI 解决方案案例。"
+    },
+    "articles": {
+      "title": "文章 | 面向中小企业的数字化与 AI 知识",
+      "description": "面向泰国中小企业的数字化转型、AI 与数字营销实用指南及深度解析。"
+    },
+    "contact": {
+      "title": "联系 NextDigital | 免费咨询",
+      "description": "通过 LINE、电话或邮箱联系 NextDigital，获取网站与应用程序开发、AI 解决方案及数字营销服务。"
+    },
+    "privacy": {
+      "title": "隐私政策",
+      "description": "NextDigital 如何根据泰国 PDPA 收集和使用您的个人数据。"
+    },
+    "terms": {
+      "title": "使用条款",
+      "description": "NextDigital 网站使用条款。"
+    }
+  }
+}

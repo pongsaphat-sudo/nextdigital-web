@@ -1,0 +1,265 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "services": "Services",
+    "portfolio": "Portfolio",
+    "articles": "Articles",
+    "contact": "Contact"
+  },
+  "common": {
+    "getInTouch": "Get in Touch",
+    "close": "Close",
+    "menu": "Menu",
+    "contactViaLine": "Chat on LINE",
+    "callNow": "Call Now",
+    "email": "Email",
+    "readMore": "Read More",
+    "ctaTitle": "Ready to start your Digital Transformation with us?",
+    "ctaSubtitle": "Free consultation, no obligation — our team is ready to advise on what fits your business."
+  },
+  "network": {
+    "industries": {
+      "retail": "Retail",
+      "manufacturing": "Manufacturing",
+      "logistics": "Logistics",
+      "food_beverage": "F&B",
+      "services": "Services"
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Digital Transformation Partner",
+      "headline": "Unite your business into one, powered by digital and <ai>AI</ai>",
+      "ctaPrimary": "Book a Free Consultation",
+      "ctaSecondary": "View Our Work",
+      "sideText": "NextDigital designs, builds, and connects websites, applications, and AI systems into one seamless whole — for Thai SMEs ready to embrace the digital age.",
+      "crumbWorld": "World",
+      "crumbThailand": "Thailand",
+      "crumbBangkok": "Bangkok & Greater Bangkok",
+      "hintWorld": "Drag to rotate the globe · Click to zoom into Thailand",
+      "hintThailand": "Click the Bangkok pin to zoom into Greater Bangkok",
+      "hintBangkok": "Click the map to zoom out",
+      "bangkokMarker": "Bangkok · Click to zoom"
+    },
+    "map": {
+      "country": "Thailand",
+      "cities": {
+        "chiangmai": "Chiang Mai",
+        "khonkaen": "Khon Kaen",
+        "chonburi": "Chonburi",
+        "phuket": "Phuket",
+        "bangkok": "Bangkok"
+      },
+      "districts": {
+        "klongtoei": "Khlong Toei",
+        "sathorn": "Sathorn",
+        "sukhumvit": "Sukhumvit",
+        "bangna": "Bang Na",
+        "ladprao": "Lat Phrao",
+        "nonthaburi": "Nonthaburi",
+        "samutprakan": "Samut Prakan"
+      }
+    },
+    "panels": {
+      "servicesLead": "End-to-end digital solutions — from development to scaling with data and AI",
+      "networkTitle": "Partner Network",
+      "networkLead": "Supporting SMEs across Thailand, from Bangkok to every region, with a team that truly understands the Thai SME landscape.",
+      "portfolioLead": "Case studies from SME clients",
+      "contactLead": "Free consultation, no obligation — our team is ready to advise on what's right for your business.",
+      "viewAll": "View All"
+    }
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "About Us",
+      "title": "NextDigital",
+      "subtitle": "Digital Transformation Partner for Thai SMEs"
+    },
+    "intro": "We're a team that believes digital transformation shouldn't feel out of reach for Thai SMEs. Our approach combines deep technical expertise with real business understanding, helping clients decide and act with confidence — whether it's a website, an application, or an AI system.",
+    "roleTitle": "Development Team & Digital Consultants",
+    "roleBody": "We handle everything from digital strategy and design to development and post-launch support, so your business keeps growing — not just a project that ends at delivery.",
+    "trustTitle": "Standards & Reliability",
+    "trustBody": "Every project goes through careful planning, testing, and quality assurance, so what we deliver works reliably and securely in the real world.",
+    "techTitle": "Driven by Technology & Data",
+    "techBody": "From choosing the right tech stack to using AI and real data to inform decisions, we turn complex processes into systems that are simple to use and easy to measure.",
+    "servicesTitle": "Our Services",
+    "industriesTitle": "Industries We Serve",
+    "ctaTitle": "Let's Talk About Your Digital Goals",
+    "ctaBody": "Whether you're starting from scratch or building on an existing system, we're here to help."
+  },
+  "services": {
+    "hero": {
+      "eyebrow": "Services",
+      "title": "End-to-End Digital Solutions",
+      "subtitle": "From website and application development to AI solutions and digital marketing"
+    },
+    "suitableFor": "Best For",
+    "items": {
+      "web_app": {
+        "title": "Web & App Development",
+        "desc": "Websites and applications built around your business, from concept through to launch.",
+        "suitableFor": "Businesses that need a website or app built specifically for them"
+      },
+      "ai_solutions": {
+        "title": "AI Solutions & Consulting",
+        "desc": "Consulting and development of AI and automation solutions that cut costs and boost efficiency.",
+        "suitableFor": "Businesses ready to put AI to work in their day-to-day operations"
+      },
+      "digital_marketing": {
+        "title": "Digital Marketing & Data",
+        "desc": "Digital marketing strategy and business data analysis for sharper, more informed decisions.",
+        "suitableFor": "Businesses that want to grow through data and digital marketing"
+      }
+    },
+    "processTitle": "How We Work Together",
+    "process": {
+      "step1": { "title": "Understand Your Goals", "desc": "We start with your business challenge, budget, and timeline." },
+      "step2": { "title": "Design & Plan", "desc": "We design the solution and plan the work together with your team." },
+      "step3": { "title": "Build & Test", "desc": "We build in short cycles, testing quality continuously along the way." },
+      "step4": { "title": "Launch & Support", "desc": "We deliver a system that's ready to use, then stay on to support it." }
+    },
+    "faqTitle": "Frequently Asked Questions",
+    "faq": {
+      "q1": { "q": "How long does a project take?", "a": "It depends on the scope of work. Website and application projects typically take around 6-12 weeks. We'll give you a clear timeline once we understand your requirements." },
+      "q2": { "q": "Do you provide support after launch?", "a": "Yes, we do. We offer maintenance packages and ongoing support after the project is delivered." },
+      "q3": { "q": "Is this a good fit for small businesses?", "a": "Absolutely. We design solutions to fit the budget and scale of SMEs specifically — you don't need to be a large enterprise." },
+      "q4": { "q": "Is the initial consultation free?", "a": "Yes, the initial consultation is completely free. Just reach out and tell us what you need." }
+    }
+  },
+  "portfolio": {
+    "hero": {
+      "eyebrow": "Our Work",
+      "title": "Case Studies from SME Clients",
+      "subtitle": "Sample solutions designed for different types of businesses"
+    },
+    "example": "Example",
+    "ctaTitle": "Want a Solution Like This for Your Business?",
+    "ctaBody": "Tell us your challenge, and we'll help design the right approach."
+  },
+  "articles": {
+    "hero": {
+      "eyebrow": "Articles",
+      "title": "Digital & AI Insights for SMEs",
+      "subtitle": "Practical guides and analysis to help your business embrace the digital age."
+    },
+    "categories": {
+      "all": "All",
+      "strategy": "Digital Strategy",
+      "ai": "AI",
+      "web": "Web & Apps",
+      "marketing": "Digital Marketing"
+    },
+    "comingSoon": "Full articles are coming soon. In the meantime, reach out and we'll answer any questions directly."
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Contact",
+      "title": "Let's Talk",
+      "subtitle": "Reach us via LINE, phone, email, or the form below — our team responds quickly."
+    },
+    "infoTitle": "Contact Information",
+    "labels": {
+      "name": "Name",
+      "email": "Email",
+      "office": "Office",
+      "mobile": "Phone",
+      "website": "Website",
+      "address": "Office Address"
+    },
+    "methodsTitle": "Quick Contact",
+    "formTitle": "Send a Message",
+    "mapTitle": "Office Map"
+  },
+  "form": {
+    "labels": {
+      "serviceInterest": "Service of Interest",
+      "otherService": "Other",
+      "fullName": "Full Name",
+      "phone": "Phone Number",
+      "lineId": "LINE ID",
+      "email": "Email",
+      "company": "Company",
+      "projectBudget": "Project Budget",
+      "timeline": "Desired Timeline",
+      "message": "Additional Details",
+      "consent": "I consent to being contacted about my inquiry and agree to the Privacy Policy."
+    },
+    "placeholders": {
+      "fullName": "e.g. Jane Doe",
+      "phone": "e.g. +66 8x xxx xxxx",
+      "lineId": "Your LINE ID",
+      "email": "you@example.com",
+      "company": "Your company name",
+      "projectBudget": "THB",
+      "timeline": "e.g. within 2 months",
+      "message": "Tell us a bit about what your business needs..."
+    },
+    "optional": "Optional",
+    "required": "Required",
+    "submit": "Submit",
+    "submitting": "Submitting...",
+    "successTitle": "Thank You!",
+    "successBody": "We've received your message. Our team will get back to you as soon as possible.",
+    "errorTitle": "Something Went Wrong",
+    "errorBody": "Please try again, or contact us directly via LINE or phone.",
+    "errors": {
+      "fullName": "Please enter your name.",
+      "phone": "Please enter a valid phone number.",
+      "email": "Please enter a valid email address.",
+      "consent": "Please agree to be contacted before continuing."
+    }
+  },
+  "footer": {
+    "tagline": "A Digital Transformation partner powered by data, technology, and AI — for Thai SMEs.",
+    "quickLinks": "Quick Links",
+    "contactTitle": "Contact",
+    "languageTitle": "Language",
+    "disclaimer": "This is the official website of NextDigital Co., Ltd. Service details and pricing are subject to change. Please contact our team to confirm details before making a decision.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "rights": "All rights reserved."
+  },
+  "legal": {
+    "privacyTitle": "Privacy Policy",
+    "privacyUpdated": "Last updated: July 2026",
+    "privacyBody": "This Privacy Policy explains how NextDigital Co., Ltd. collects and uses your personal data in accordance with Thailand's Personal Data Protection Act (PDPA). We only collect the information you provide through our contact form — such as your name, phone number, LINE ID, email address, company name, and project details — and we use it solely to respond to your inquiries and provide related services. We do not sell your information to third parties. You may request to access, correct, or delete your data at any time by contacting us. We retain your data only for as long as necessary to provide our services.",
+    "termsTitle": "Terms of Use",
+    "termsUpdated": "Last updated: July 2026",
+    "termsBody": "By using this website, you agree to these terms. The content on this website is provided for general information about the services of NextDigital Co., Ltd. and does not constitute a binding offer or a guarantee of pricing or project timelines. Service details and pricing are subject to change and should be confirmed with our team before a project begins. The work shown on this website consists of illustrative examples used to demonstrate our approach."
+  },
+  "meta": {
+    "home": {
+      "title": "NextDigital | Digital Transformation Partner for Thai SMEs",
+      "description": "NextDigital provides Web & App Development, AI Solutions, and Digital Marketing for Thai SMEs ready to embrace the digital age."
+    },
+    "about": {
+      "title": "About NextDigital | Development Team & Digital Consultants",
+      "description": "Get to know NextDigital, a development team and digital consultancy driven by technology and data, serving SMEs across Thailand."
+    },
+    "services": {
+      "title": "Services | Web & App Development, AI Solutions, Digital Marketing",
+      "description": "End-to-end digital services for Thai SMEs: website and application development, AI solutions, and digital marketing."
+    },
+    "portfolio": {
+      "title": "Portfolio | Case Studies from SME Clients",
+      "description": "Sample digital and AI solutions designed by NextDigital for retail, manufacturing, and logistics businesses."
+    },
+    "articles": {
+      "title": "Articles | Digital & AI Insights for SMEs",
+      "description": "Practical guides and analysis on digital transformation, AI, and digital marketing for Thai SMEs."
+    },
+    "contact": {
+      "title": "Contact NextDigital | Free Consultation",
+      "description": "Contact NextDigital via LINE, phone, or email for Web & App Development, AI Solutions, and Digital Marketing services."
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "description": "How NextDigital collects and uses your personal data in accordance with Thailand's PDPA."
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "description": "Terms of use for the NextDigital website."
+    }
+  }
+}
