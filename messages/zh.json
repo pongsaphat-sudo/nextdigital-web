@@ -44,6 +44,7 @@
     },
     "map": {
       "country": "泰国",
+      "hq": "总部",
       "cities": {
         "chiangmai": "清迈",
         "khonkaen": "孔敬",

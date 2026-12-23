@@ -188,6 +188,7 @@ async function build(
     texture.needsUpdate = true;
     textures.add(texture);
     renderer.initTexture(texture);
+    image.close(); // now on the graphics card; no need to keep a second copy
     return texture;
   }
 
@@ -609,7 +610,7 @@ async function build(
   }
 
   if (process.env.NODE_ENV !== "production") {
-    // For measuring, and for capturing the still poster (see scripts/globe/README.md).
+    // For measuring, and for capturing the still poster (see scripts/globe/capture-poster.mjs).
     Object.assign(window, {
       __globe: { renderer, scene, camera, uniforms, textures, stars, pulse, user, stats: () => ({ frameMs, ratio }) },
     });

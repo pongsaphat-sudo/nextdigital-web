@@ -57,19 +57,11 @@ export function HomeExperience() {
     `text-sm transition-colors ${activePanel === key ? "text-[#33e6d6]" : "text-white/60 hover:text-white"}`;
 
   return (
-    <section className="relative flex min-h-[calc(100vh-0px)] overflow-hidden bg-[#070a13] text-[#eef1f8] items-center">
-      <div
-        className="absolute inset-0"
-        style={{ background: "radial-gradient(circle at 50% 48%, #0d1428 0%, #070a13 70%)" }}
-      >
+    <section className="relative flex min-h-[max(100svh,780px)] items-start overflow-hidden bg-[#04060d] text-[#eef1f8] md:min-h-[max(100svh,620px)] md:items-center">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,#0b1530_0%,#04060d_62%)] md:bg-[radial-gradient(circle_at_67%_50%,#0b1530_0%,#04060d_62%)]">
         <GlobeMap />
-        <div
-          className="pointer-events-none absolute inset-0 z-[3]"
-          style={{
-            background:
-              "radial-gradient(ellipse 62% 58% at 50% 50%, transparent 40%, rgba(7,10,19,0.62) 100%)",
-          }}
-        />
+        {/* Keeps the headline readable wherever the ground shows behind it */}
+        <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(4,6,13,0.94)_0%,rgba(4,6,13,0.63)_34%,transparent_52%)] md:bg-[linear-gradient(90deg,rgba(4,6,13,0.88)_0%,rgba(4,6,13,0.6)_26%,transparent_48%)]" />
       </div>
 
       {/* Nav */}
@@ -231,9 +223,9 @@ export function HomeExperience() {
         </div>
       </header>
 
-      {/* Hero content */}
-      <div className="relative z-[5] mx-auto flex w-full max-w-[1360px] items-center justify-between gap-8 px-6 py-24 md:px-12">
-        <div className="max-w-[340px]">
+      {/* Hero content — lets drags through to the globe, except on the buttons */}
+      <div className="pointer-events-none relative z-[5] mx-auto w-full max-w-[1360px] px-6 py-24 md:px-10">
+        <div className="max-w-[420px]">
           <p
             className="mb-4 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#33e6d6]"
             style={mono}
@@ -241,7 +233,7 @@ export function HomeExperience() {
             <span className="inline-block h-px w-5 bg-[#33e6d6]" />
             {t("eyebrow")}
           </p>
-          <h1 className="mb-5 text-[28px] font-extrabold leading-[1.16] tracking-tight text-balance sm:text-[36px]">
+          <h1 className="mb-4 text-[28px] font-extrabold leading-[1.24] tracking-tight text-balance sm:text-[36px] xl:text-[44px]">
             {t.rich("headline", {
               ai: (chunks) => (
                 <span
@@ -257,7 +249,8 @@ export function HomeExperience() {
               ),
             })}
           </h1>
-          <div className="flex flex-wrap gap-3.5">
+          <p className="mb-6 text-[14.5px] leading-relaxed text-white/70 md:text-[15.5px]">{t("sideText")}</p>
+          <div className="pointer-events-auto flex w-fit flex-wrap gap-3.5">
             <button
               type="button"
               onClick={(e) => openPanel("contact", e.currentTarget)}
@@ -273,11 +266,6 @@ export function HomeExperience() {
               {t("ctaSecondary")}
             </button>
           </div>
-        </div>
-
-        <div className="hidden max-w-[340px] text-right lg:block">
-          <span className="mb-4 ml-auto block h-0.5 w-[34px] bg-[#33e6d6]" />
-          <p className="text-[15.5px] text-white/60">{t("sideText")}</p>
         </div>
       </div>
     </section>

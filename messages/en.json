@@ -44,6 +44,7 @@
     },
     "map": {
       "country": "Thailand",
+      "hq": "Headquarters",
       "cities": {
         "chiangmai": "Chiang Mai",
         "khonkaen": "Khon Kaen",
