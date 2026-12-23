@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Room for the home page globe beside the text; must stay the opposite of STACKED in globe/places.ts */
+@custom-variant wide (@media not ((max-width: 767px) or (max-aspect-ratio: 1/1)));
+
 @theme {
   /* Brand palette — Corporate Tech (blue-black, matches the 3D home experience) */
   --color-white: #ffffff;
@@ -85,18 +88,6 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-fade-up {
     animation: none;
-  }
-}
-
-/* Home hero globe — Bangkok marker pulse ring (home/GlobeMap.tsx) */
-@keyframes bkk-pulse {
-  from {
-    r: 4.5;
-    opacity: 0.7;
-  }
-  to {
-    r: 15;
-    opacity: 0;
   }
 }
 

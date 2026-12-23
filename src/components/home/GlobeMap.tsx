@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import posterDesktop from "./globe/assets/poster-desktop.webp";
 import posterPhone from "./globe/assets/poster-phone.webp";
-import { type GlobeView, PINS } from "./globe/places";
+import { type GlobeView, PINS, STACKED } from "./globe/places";
 import type { GlobeHandle } from "./globe/scene";
 
 const VIEWS: GlobeView[] = ["world", "thailand", "bangkok"];
@@ -96,7 +96,7 @@ export function GlobeMap() {
         {/* The planet's outline in the world view. The 3D camera is solved from this box. */}
         <div
           ref={frameRef}
-          className="absolute left-1/2 top-[70%] aspect-square w-[min(46.7cqh,101cqw)] -translate-x-1/2 -translate-y-1/2 md:left-[67%] md:top-1/2 md:w-[min(90.8cqh,65.5cqw)]"
+          className="absolute left-1/2 top-[70%] aspect-square w-[min(46.7cqh,101cqw)] -translate-x-1/2 -translate-y-1/2 wide:left-[67%] wide:top-1/2 wide:w-[min(90.8cqh,65.5cqw)]"
         >
           {/* 1.24 times the planet, to fit its glow (scripts/globe/capture-poster.mjs) */}
           <picture
@@ -104,7 +104,7 @@ export function GlobeMap() {
               mode === "live" ? "opacity-0 delay-500" : "opacity-100"
             }`}
           >
-            <source media="(max-width: 767px), (max-aspect-ratio: 1/1)" srcSet={posterPhone.src} />
+            <source media={STACKED} srcSet={posterPhone.src} />
             <img src={posterDesktop.src} alt="" width={posterDesktop.width} height={posterDesktop.height} className="h-full w-full" />
           </picture>
         </div>
@@ -154,7 +154,7 @@ export function GlobeMap() {
       </div>
 
       {mode !== "still" && (
-        <div className="absolute inset-x-4 bottom-8 z-[6] flex flex-col items-center gap-2.5 md:bottom-5">
+        <div className="absolute inset-x-4 bottom-8 z-[6] flex flex-col items-center gap-2.5 wide:bottom-5">
           <div className="flex rounded-full border border-white/10 bg-[#070c1a]/80 p-1">
             {VIEWS.map((v) => (
               <button
@@ -170,11 +170,11 @@ export function GlobeMap() {
               </button>
             ))}
           </div>
-          <p className="hidden text-xs text-white/55 md:block">{t(HINTS[view])}</p>
+          <p className="hidden text-xs text-white/55 wide:block">{t(HINTS[view])}</p>
         </div>
       )}
 
-      <p className="absolute inset-x-0 bottom-2 z-[6] text-center text-[10px] text-white/50 md:inset-x-auto md:bottom-5 md:right-6">
+      <p className="absolute inset-x-0 bottom-2 z-[6] text-center text-[10px] text-white/50 wide:inset-x-auto wide:bottom-5 wide:right-6">
         Imagery: NASA Earth Observatory
       </p>
     </>

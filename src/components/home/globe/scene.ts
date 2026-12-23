@@ -61,6 +61,7 @@ import {
   PINS,
   type Place,
   REGION,
+  STACKED,
   viewFor,
 } from "./places";
 import {
@@ -93,7 +94,6 @@ export type GlobeOptions = {
 export type GlobeHandle = { setView: (view: GlobeView) => void };
 
 const FOV = 38;
-const PHONE_WIDTH = 768;
 const SWAY_DEGREES = 16;
 const SLOW_FRAME_MS = 21;
 
@@ -102,14 +102,16 @@ const place = ({ lat, lon }: Place, target = new Vector3()) =>
 
 /** Resolves once the globe is on screen. Rejects when WebGL2 or a required image is missing. */
 export async function createGlobe(options: GlobeOptions): Promise<GlobeHandle> {
-  const cleanups: (() => void)[] = [];
+  // Ends with the scene, however that comes about, and stops any loading still under way.
+  const life = new AbortController();
+  const cleanups: (() => void)[] = [() => life.abort()];
   const dispose = () => {
     while (cleanups.length) cleanups.pop()!();
   };
   options.signal.addEventListener("abort", dispose, { once: true });
   try {
     options.signal.throwIfAborted();
-    return await build(options, cleanups, dispose);
+    return await build({ ...options, signal: life.signal }, cleanups, dispose);
   } catch (error) {
     dispose();
     throw error;
@@ -122,15 +124,13 @@ async function build(
   dispose: () => void,
 ): Promise<GlobeHandle> {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isPhone = () => container.clientWidth < PHONE_WIDTH;
+  const stacked = matchMedia(STACKED);
 
   const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
   const canvas = renderer.domElement;
-  const listeners = new AbortController();
   const on = <K extends keyof HTMLElementEventMap>(type: K, fn: (e: HTMLElementEventMap[K]) => void) =>
-    canvas.addEventListener(type, fn, { signal: listeners.signal });
+    canvas.addEventListener(type, fn, { signal });
   cleanups.push(() => {
-    listeners.abort();
     renderer.setAnimationLoop(null);
     renderer.dispose();
     renderer.forceContextLoss();
@@ -142,12 +142,12 @@ async function build(
       dispose();
       onLost();
     },
-    { signal: listeners.signal },
+    { signal },
   );
 
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
-  let ratio = Math.min(devicePixelRatio, isPhone() ? 1.75 : 2);
+  let ratio = Math.min(devicePixelRatio, stacked.matches ? 1.75 : 2);
   renderer.setPixelRatio(ratio);
   canvas.setAttribute("aria-hidden", "true");
   canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab";
@@ -234,7 +234,7 @@ async function build(
     }),
   );
 
-  const starCount = isPhone() ? 700 : 1500;
+  const starCount = stacked.matches ? 700 : 1500;
   const starPositions = new Float32Array(starCount * 3);
   const starSeeds = new Float32Array(starCount);
   const direction = new Vector3();
@@ -378,7 +378,7 @@ async function build(
   let time = 0;
   let viewSince = 0;
   const target = (): CameraState => {
-    const state = viewFor(view, isPhone());
+    const state = viewFor(view, stacked.matches);
     return view === "world" ? { ...state, dist: worldDistance } : state;
   };
   const state = target();
@@ -595,7 +595,7 @@ async function build(
     })(),
   );
   const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory ?? 8;
-  if (!isPhone() && memory >= 4 && renderer.capabilities.maxTextureSize >= 4096) {
+  if (!stacked.matches && memory >= 4 && renderer.capabilities.maxTextureSize >= 4096) {
     void extra(
       (async () => {
         const sharp = await loadTexture(day4k.src, "color");

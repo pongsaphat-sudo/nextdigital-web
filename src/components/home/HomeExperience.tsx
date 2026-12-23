@@ -57,11 +57,13 @@ export function HomeExperience() {
     `text-sm transition-colors ${activePanel === key ? "text-[#33e6d6]" : "text-white/60 hover:text-white"}`;
 
   return (
-    <section className="relative flex min-h-[max(100svh,780px)] items-start overflow-hidden bg-[#04060d] text-[#eef1f8] md:min-h-[max(100svh,620px)] md:items-center">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,#0b1530_0%,#04060d_62%)] md:bg-[radial-gradient(circle_at_67%_50%,#0b1530_0%,#04060d_62%)]">
+    <section className="relative flex min-h-[max(100svh,820px)] items-start overflow-hidden bg-[#04060d] text-[#eef1f8] wide:min-h-[max(100svh,620px)] wide:items-center">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_70%,#0b1530_0%,#04060d_62%)] wide:bg-[radial-gradient(circle_at_67%_50%,#0b1530_0%,#04060d_62%)]">
         <GlobeMap />
         {/* Keeps the headline readable wherever the ground shows behind it */}
-        <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(4,6,13,0.94)_0%,rgba(4,6,13,0.63)_34%,transparent_52%)] md:bg-[linear-gradient(90deg,rgba(4,6,13,0.88)_0%,rgba(4,6,13,0.6)_26%,transparent_48%)]" />
+        <div className="pointer-events-none absolute inset-0 z-[3] bg-[linear-gradient(180deg,rgba(4,6,13,0.94)_0%,rgba(4,6,13,0.63)_34%,transparent_52%)] wide:bg-[linear-gradient(90deg,rgba(4,6,13,0.88)_0%,rgba(4,6,13,0.6)_26%,transparent_48%)]" />
+        {/* The same for the view buttons and the image credit */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[3] h-40 bg-[linear-gradient(0deg,rgba(4,6,13,0.85),transparent)]" />
       </div>
 
       {/* Nav */}
@@ -250,18 +252,18 @@ export function HomeExperience() {
             })}
           </h1>
           <p className="mb-6 text-[14.5px] leading-relaxed text-white/70 md:text-[15.5px]">{t("sideText")}</p>
-          <div className="pointer-events-auto flex w-fit flex-wrap gap-3.5">
+          <div className="pointer-events-auto flex w-fit flex-wrap gap-1.5 sm:gap-3.5">
             <button
               type="button"
               onClick={(e) => openPanel("contact", e.currentTarget)}
-              className="rounded-full bg-[#4064ff] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3153e6]"
+              className="whitespace-nowrap rounded-full bg-[#4064ff] px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-[#3153e6] sm:px-6 sm:text-sm"
             >
               {t("ctaPrimary")}
             </button>
             <button
               type="button"
               onClick={(e) => openPanel("portfolio", e.currentTarget)}
-              className="rounded-full border border-white/15 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#33e6d6] hover:text-[#33e6d6]"
+              className="whitespace-nowrap rounded-full border border-white/15 bg-[#070c1a]/60 px-3 py-2.5 text-[13px] font-semibold text-white transition-colors hover:border-[#33e6d6] hover:text-[#33e6d6] sm:px-6 sm:text-sm"
             >
               {t("ctaSecondary")}
             </button>
