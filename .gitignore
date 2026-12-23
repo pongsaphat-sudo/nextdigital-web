@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# NASA source images for scripts/globe (10 MB, see the script for where to get them)
+/scripts/globe/source/

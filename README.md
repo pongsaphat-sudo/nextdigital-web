@@ -5,10 +5,10 @@ software development company serving SMEs across Thailand.
 
 - **3 languages:** Thai (default), English, Chinese — routed as `/th`, `/en`, `/zh`
 - **Design:** Corporate Tech — dark, blue/cyan-accented single-screen home experience
-  (rotating 3D globe with real geographic data, zooms into Thailand → Bangkok);
+  (3D globe from NASA satellite imagery, zooms into Thailand → Bangkok);
   lighter content pages (About, Services, Portfolio, Articles, Contact) for readability
 - **Stack:** Next.js 16 (App Router, Turbopack) · TypeScript · Tailwind CSS v4 ·
-  next-intl v4 · Zod · Three.js / React Three Fiber / drei (home page globe)
+  next-intl v4 · Zod · Three.js (home page globe)
 
 ## Running locally
 
@@ -36,7 +36,7 @@ src/
     api/lead/route.ts      # lead form endpoint (validation, rate-limit, Turnstile, webhook)
     sitemap.ts, robots.ts
   components/
-    home/                  # HomeExperience (nav + panel dock), GlobeMap, EarthGlobe (R3F scene)
+    home/                  # HomeExperience (nav + panel dock), GlobeMap, globe/ (3D scene)
     Header, Footer, cards, forms, sections, ui/  # shared across (site) pages
   i18n/                    # next-intl routing / navigation / request config
   lib/                     # site config, sample data, Zod schemas, SEO helper
@@ -45,14 +45,27 @@ messages/                  # th.json / en.json / zh.json, kept in sync (same key
 
 ## The home page globe
 
-`src/components/home/EarthGlobe.tsx` renders a real Three.js/React Three Fiber
-scene (dynamically imported, client-only): a textured sphere generated at
-runtime from real land-boundary data (`world-atlas` + `topojson-client`, not a
-photographic texture), with lat/lon-accurate pins for Thai cities and Bangkok
-districts rendered via `@react-three/drei`'s `<Html>` (crisp regardless of
-zoom, auto-occluded behind the sphere). Clicking "Thailand" rotates the globe
-to face Bangkok and dollies the camera in; clicking the Bangkok pin zooms in
-further to district level — all on the same globe, no map-swap.
+`GlobeMap.tsx` shows a still image first, then loads the 3D scene once the page
+has finished loading. Visitors who save data, or whose device has no WebGL2,
+keep the still image. The scene lives in `src/components/home/globe/`:
+
+| File | What it holds |
+| --- | --- |
+| `places.ts` | Pins, cities and the camera settings of the three views — start here |
+| `scene.ts` | The scene itself: loading, input, camera, cleanup (plain Three.js, no React) |
+| `shaders.ts` | Look of the ground, clouds, city lights and air |
+| `math.ts` | Geometry, tested by `math.test.mjs` (`npm test`, needs Node 22.18+) |
+| `assets/` | Generated images and border lines — do not edit by hand |
+
+Assets come from two scripts, only needed when changing the look:
+
+- `scripts/globe/build-textures.mjs` — images and lines, from two NASA source
+  files that are not in git (the script says where to get them)
+- `scripts/globe/capture-poster.mjs` — the still images, photographed from the
+  running scene (steps are in the file)
+
+Imagery: NASA Earth Observatory (Blue Marble, Black Marble). Borders: Natural
+Earth via `world-atlas`.
 
 ## Configuration (`.env.local`)
 
