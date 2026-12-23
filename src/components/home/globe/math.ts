@@ -49,3 +49,27 @@ export function coast(velocity: number, dt: number): { moved: number; velocity: 
   const decay = Math.exp(-FRICTION * dt);
   return { moved: (velocity * (1 - decay)) / FRICTION, velocity: velocity * decay };
 }
+
+/** Hours of the Thai day that share one still globe. Its light is right in the middle of them. */
+export const POSTER_HOURS = 3;
+
+/** Which still globe to show at the given moment, wherever the visitor is. */
+export const posterSlot = (now: number) => Math.floor(((now / 3_600_000 + 7) % 24) / POSTER_HOURS);
+
+/** Where on Earth the sun stands straight overhead at the given moment. */
+export function subsolarPoint(date: Date): { lat: number; lon: number } {
+  // The Astronomical Almanac's low-precision formulas: within 0.01 degrees until 2050.
+  const days = date.getTime() / 86_400_000 - 10957.5; // since noon UTC, 1 January 2000
+  const anomaly = (357.528 + 0.9856003 * days) * RAD;
+  const meanLon = 280.46 + 0.9856474 * days;
+  const eclipticLon = (meanLon + 1.915 * Math.sin(anomaly) + 0.02 * Math.sin(2 * anomaly)) * RAD;
+  const tilt = (23.439 - 0.0000004 * days) * RAD;
+  const rightAscension = Math.atan2(Math.cos(tilt) * Math.sin(eclipticLon), Math.cos(eclipticLon)) / RAD;
+  // How far the turning Earth lags or leads the clock (the equation of time), in degrees.
+  const clockLead = nearestLon(meanLon - rightAscension, 0);
+  const hours = (date.getTime() / 3_600_000) % 24;
+  return {
+    lat: Math.asin(Math.sin(tilt) * Math.sin(eclipticLon)) / RAD,
+    lon: nearestLon(180 - hours * 15 - clockLead, 0),
+  };
+}

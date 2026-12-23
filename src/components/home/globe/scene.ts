@@ -1,8 +1,9 @@
 /**
  * The home page globe: plain three.js, no React. Loaded on demand by GlobeMap.
  *
- * The planet and the ground never move; the camera orbits them and the sun is placed
- * relative to the camera, so every view keeps its intended light.
+ * The planet and the ground never move; the camera orbits them. The world view is lit by
+ * the sun where it really stands right now, so Thailand is in daylight when it is day
+ * there. The closer views are maps of city lights and always show the night.
  */
 import {
   ACESFilmicToneMapping,
@@ -51,6 +52,7 @@ import {
   isFacing,
   latLonToXyz,
   nearestLon,
+  subsolarPoint,
 } from "./math";
 import {
   BANGKOK,
@@ -62,6 +64,7 @@ import {
   type Place,
   REGION,
   STACKED,
+  VIEWS,
   viewFor,
 } from "./places";
 import {
@@ -375,11 +378,20 @@ async function build(
 
   // ---- View changes and input -----------------------------------------------
   let view: GlobeView = "world";
+  const clock = { offset: 0 }; // milliseconds; moved only while developing
   let time = 0;
   let viewSince = 0;
   const target = (): CameraState => {
     const state = viewFor(view, stacked.matches);
-    return view === "world" ? { ...state, dist: worldDistance } : state;
+    if (view !== "world") return state;
+    const sun = subsolarPoint(new Date(Date.now() + clock.offset));
+    return {
+      ...state,
+      dist: worldDistance,
+      // Counted so that flying in passes through night, not once around the planet.
+      sun: nearestLon(sun.lon - state.lon, VIEWS.thailand.sun),
+      sunLat: sun.lat,
+    };
   };
   const state = target();
   const keys = Object.keys(state) as (keyof CameraState)[];
@@ -392,8 +404,11 @@ async function build(
     const leavesOrEntersWorld = view === "world" || next === "world";
     view = next;
     viewSince = time;
+    const goal = target();
+    const lon = nearestLon(state.lon + user.lon, goal.lon);
     flight = {
-      from: { ...state, lat: state.lat + user.lat, lon: nearestLon(state.lon + user.lon, target().lon) },
+      // The sun is counted from the camera, so it has to give back what the visitor turned.
+      from: { ...state, lat: state.lat + user.lat, lon, sun: nearestLon(state.lon + state.sun - lon, goal.sun) },
       t: 0,
       duration: reduceMotion ? 0 : leavesOrEntersWorld ? 3 : 2.2,
     };
@@ -492,7 +507,7 @@ async function build(
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
 
-    place({ lat: state.sunLat, lon: state.lon + sway * 0.4 + state.sun }, uniforms.uSun.value);
+    place({ lat: state.sunLat, lon: state.lon + state.sun }, uniforms.uSun.value);
     const fade = reduceMotion ? 1 : dt / 0.6;
     uniforms.uHasDetail.value = hasDetail ? Math.min(1, uniforms.uHasDetail.value + fade) : 0;
     uniforms.uClouds.value = state.clouds;
@@ -612,7 +627,7 @@ async function build(
   if (process.env.NODE_ENV !== "production") {
     // For measuring, and for capturing the still poster (see scripts/globe/capture-poster.mjs).
     Object.assign(window, {
-      __globe: { renderer, scene, camera, uniforms, textures, stars, pulse, user, stats: () => ({ frameMs, ratio }) },
+      __globe: { clock, renderer, scene, camera, uniforms, textures, stars, pulse, user, stats: () => ({ frameMs, ratio }) },
     });
   }
 

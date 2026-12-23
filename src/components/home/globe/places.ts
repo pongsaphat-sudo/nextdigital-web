@@ -51,7 +51,7 @@ export type CameraState = {
   dist: number;
   focus: number;
   pitch: number;
-  /** Degrees the sun stands east of the camera: 60 is dusk, beyond 90 is night. */
+  /** Degrees the sun stands east of the camera: beyond 90 is night. The world view follows the real sun. */
   sun: number;
   sunLat: number;
   clouds: number;
@@ -63,7 +63,7 @@ export type CameraState = {
 
 // In the world view `dist` is replaced by whatever fits the CSS frame.
 export const VIEWS: Record<GlobeView, CameraState> = {
-  world: { lon: 101, lat: 15, dist: 3.35, focus: 0, pitch: 0, sun: 58, sunLat: 14, clouds: 1, detail: 0.5, dots: 0, lines: 0, moon: 0.35 },
+  world: { lon: 101, lat: 15, dist: 3.35, focus: 0, pitch: 0, sun: 58, sunLat: 14, clouds: 1, detail: 0.5, dots: 0, lines: 0, moon: 1.1 },
   thailand: { lon: 101.2, lat: 12.6, dist: 0.46, focus: 1, pitch: 0.42, sun: 128, sunLat: 10, clouds: 0, detail: 1, dots: 0, lines: 1, moon: 2.4 },
   bangkok: { lon: 100.56, lat: 13.705, dist: 0.031, focus: 1, pitch: 0.5, sun: 150, sunLat: 0, clouds: 0, detail: 1, dots: 1, lines: 1, moon: 1 },
 };

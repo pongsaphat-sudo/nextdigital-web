@@ -61,8 +61,8 @@ Assets come from two scripts, only needed when changing the look:
 
 - `scripts/globe/build-textures.mjs` — images and lines, from two NASA source
   files that are not in git (the script says where to get them)
-- `scripts/globe/capture-poster.mjs` — the still images, photographed from the
-  running scene (steps are in the file)
+- `scripts/globe/capture-poster.mjs` — the still images, one for every three hours
+  of the Thai day, photographed from the running scene (steps are in the file)
 
 Imagery: NASA Earth Observatory (Blue Marble, Black Marble). Borders: Natural
 Earth via `world-atlas`.

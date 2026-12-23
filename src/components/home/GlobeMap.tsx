@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import posterDesktop from "./globe/assets/poster-desktop.webp";
-import posterPhone from "./globe/assets/poster-phone.webp";
+import { POSTER_HOURS, posterSlot } from "./globe/math";
 import { type GlobeView, PINS, STACKED } from "./globe/places";
+import { POSTERS } from "./globe/posters";
 import type { GlobeHandle } from "./globe/scene";
 
 const VIEWS: GlobeView[] = ["world", "thailand", "bangkok"];
@@ -25,6 +25,50 @@ function afterPageLoad(run: () => void, signal: AbortSignal) {
 
 const savesData = () =>
   (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+
+const POSTER_URLS = [POSTERS.phone, POSTERS.desktop].map((images) => images.map((image) => image.src));
+
+// The page is built ahead of time, so only the browser knows the hour. This runs before the
+// first paint, long before React; `Poster` covers arrivals from another page. Same sum as posterSlot.
+const POSTER_SCRIPT = `{let p=document.currentScript.previousElementSibling,i=Math.floor((Date.now()/36e5+7)%24/${POSTER_HOURS}),u=${JSON.stringify(POSTER_URLS)};p.children[0].srcset=u[0][i];p.children[1].src=u[1][i]}`;
+
+/** The still globe, lit for the current time in Thailand. */
+function Poster({ hidden }: { hidden: boolean }) {
+  const ref = useRef<HTMLPictureElement>(null);
+
+  useLayoutEffect(() => {
+    const [source, img] = ref.current!.children as unknown as [HTMLSourceElement, HTMLImageElement];
+    if (img.hasAttribute("src")) return;
+    const slot = posterSlot(Date.now());
+    source.srcset = POSTER_URLS[0][slot];
+    img.src = POSTER_URLS[1][slot];
+  }, []);
+
+  return (
+    <>
+      {/* 1.24 times the planet, to fit its glow (scripts/globe/capture-poster.mjs) */}
+      <picture
+        ref={ref}
+        className={`absolute -inset-[12%] transition-opacity duration-700 ${hidden ? "opacity-0 delay-500" : "opacity-100"}`}
+      >
+        <source media={STACKED} suppressHydrationWarning />
+        <img
+          alt=""
+          width={POSTERS.desktop[0].width}
+          height={POSTERS.desktop[0].height}
+          className="h-full w-full"
+          suppressHydrationWarning
+        />
+      </picture>
+      <script
+        // React warns about scripts it creates in the browser, where they would not run anyway.
+        type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: POSTER_SCRIPT }}
+      />
+    </>
+  );
+}
 
 /**
  * The hero globe. A still image shows first; the 3D scene replaces it once ready.
@@ -98,15 +142,7 @@ export function GlobeMap() {
           ref={frameRef}
           className="absolute left-1/2 top-[70%] aspect-square w-[min(46.7cqh,101cqw)] -translate-x-1/2 -translate-y-1/2 wide:left-[67%] wide:top-1/2 wide:w-[min(90.8cqh,65.5cqw)]"
         >
-          {/* 1.24 times the planet, to fit its glow (scripts/globe/capture-poster.mjs) */}
-          <picture
-            className={`absolute -inset-[12%] transition-opacity duration-700 ${
-              mode === "live" ? "opacity-0 delay-500" : "opacity-100"
-            }`}
-          >
-            <source media={STACKED} srcSet={posterPhone.src} />
-            <img src={posterDesktop.src} alt="" width={posterDesktop.width} height={posterDesktop.height} className="h-full w-full" />
-          </picture>
+          <Poster hidden={mode === "live"} />
         </div>
       </div>
 

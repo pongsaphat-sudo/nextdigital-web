@@ -39,21 +39,22 @@ export const surfaceFragment = /* glsl */ `
     vec2 toSun = vec2(dot(uSun, E) / (6.2832 * cosLat), dot(uSun, T) / 3.1416) * 0.012 / max(ndl, 0.25);
     float shade = 1.0 - 0.55 * texture2D(tCloud, cuv + toSun).r * uClouds;
 
-    float light = smoothstep(-0.06, 0.95, ndl), dayAmt = smoothstep(-0.10, 0.16, ndl);
+    float light = smoothstep(-0.10, 0.70, ndl), dayAmt = smoothstep(-0.10, 0.16, ndl);
     vec3 sunCol = mix(vec3(1.0, 0.50, 0.24), vec3(1.0, 0.97, 0.92), smoothstep(0.0, 0.34, ndl));
-    vec3 col = day * light * shade * sunCol * 2.5;
+    // Ease off where the sun is overhead, so noon keeps its colour instead of bleaching.
+    vec3 col = day * light * shade * sunCol * mix(2.5, 2.15, light);
 
     // Sun glint, water only and hidden under cloud.
     vec3 H = normalize(uSun + V);
     float nh = max(dot(N, H), 0.0);
     col += sunCol * ocean * dayAmt * (pow(nh, 90.0) * 0.16 + pow(nh, 14.0) * 0.09) * (1.0 - cloud);
 
-    col = mix(col, vec3(0.93, 0.96, 1.0) * sunCol * (light * 1.55 + 0.004), cloud * 0.94);
+    col = mix(col, vec3(0.93, 0.96, 1.0) * sunCol * (light * mix(1.55, 0.95, light) + 0.004), cloud * 0.94);
 
     // Night side: moonlit land plus city lights with a cheap glow from a blurred mip.
     float nightAmt = 1.0 - smoothstep(-0.16, 0.10, ndl);
     vec3 moon = mix(day * vec3(0.10, 0.15, 0.27) + vec3(0.0025, 0.005, 0.012), vec3(0.0015, 0.0045, 0.013), ocean);
-    col += moon * uMoon * nightAmt;
+    col += mix(moon, vec3(0.016, 0.024, 0.044), cloud * 0.8) * uMoon * nightAmt;
     float lit = max(texture2D(tNight, vUv).r - 0.03, 0.0), halo = texture2D(tNight, vUv, 2.0).r;
     vec2 r = (vUv - uRegion.xy) * uRegion.zw;
     vec2 edge = smoothstep(vec2(0.0), vec2(0.12), r) * smoothstep(vec2(0.0), vec2(0.12), 1.0 - r);

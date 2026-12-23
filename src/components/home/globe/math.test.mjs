@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { clamp, coast, distanceForRadius, easeInOutCubic, isFacing, latLonToXyz, nearestLon } from "./math.ts";
+import { clamp, coast, distanceForRadius, easeInOutCubic, isFacing, latLonToXyz, nearestLon, posterSlot, subsolarPoint } from "./math.ts";
 
 const near = (actual, expected, eps = 1e-6) =>
   assert.ok(Math.abs(actual - expected) < eps, `${actual} is not within ${eps} of ${expected}`);
@@ -63,4 +63,35 @@ test("coast travels the same distance at any frame rate and comes to rest", () =
 test("easing and clamp hold their end points", () => {
   assert.deepEqual([0, 0.5, 1].map(easeInOutCubic), [0, 0.5, 1]);
   assert.deepEqual([clamp(-1, 0, 2), clamp(1, 0, 2), clamp(3, 0, 2)], [0, 1, 2]);
+});
+
+test("subsolarPoint follows the seasons and the clock", () => {
+  const at = (iso) => subsolarPoint(new Date(iso));
+  const near = (actual, expected, within) =>
+    assert.ok(Math.abs(actual - expected) < within, `${actual} is not within ${within} of ${expected}`);
+  near(at("2026-06-21T12:00:00Z").lat, 23.44, 0.05);
+  near(at("2026-12-21T12:00:00Z").lat, -23.44, 0.05);
+  near(at("2026-03-20T14:46:00Z").lat, 0, 0.05);
+  // The sun runs up to 16 minutes ahead of the clock in November and 14 behind in February.
+  near(at("2026-11-03T12:00:00Z").lon, -4.1, 0.15);
+  near(at("2026-02-11T12:00:00Z").lon, 3.55, 0.15);
+});
+
+test("the sun rises and sets over Bangkok at the published times", () => {
+  const bangkok = latLonToXyz(13.7563, 100.5018);
+  const elevation = (thaiTime) => {
+    const { lat, lon } = subsolarPoint(new Date(`${thaiTime}+07:00`));
+    const sun = latLonToXyz(lat, lon);
+    return (Math.asin(bangkok[0] * sun[0] + bangkok[1] * sun[1] + bangkok[2] * sun[2]) * 180) / Math.PI;
+  };
+  // Sunrise and sunset are when the centre of the sun is 0.83 degrees below the horizon.
+  for (const time of ["2026-12-24T06:38", "2026-12-24T17:55", "2026-06-21T05:51", "2026-06-21T18:47"])
+    assert.ok(Math.abs(elevation(time) + 0.83) < 0.5, `${time}: ${elevation(time)}`);
+  assert.ok(elevation("2026-12-24T12:15") > 50);
+  assert.ok(elevation("2026-12-24T00:15") < -50);
+});
+
+test("posterSlot follows Thai time", () => {
+  const cases = [["00:00", 0], ["02:59", 0], ["03:00", 1], ["05:59", 1], ["06:00", 2], ["12:00", 4], ["17:59", 5], ["18:00", 6], ["23:59", 7]];
+  for (const [time, slot] of cases) assert.equal(posterSlot(Date.parse(`2026-12-24T${time}:00+07:00`)), slot, time);
 });
